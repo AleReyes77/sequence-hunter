@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { persist-credentials: false }
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with: { python-version: "3.13" }
       # Aquí levantarías tu aplicación en http://127.0.0.1:PUERTO y escribirías tu escenario.json.
       - name: Buscar fallos
