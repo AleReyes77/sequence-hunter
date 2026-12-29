@@ -1,0 +1,8 @@
+line-length = 120
+target-version = "py311"
+# La extensión de Burp corre en Jython 2.7 y la plantilla de repetición se incrusta tal cual
+# en los programas de salida: ambas usan a propósito una sintaxis que ruff no debe tocar.
+extend-exclude = ["burp", "sequence_hunter/repro_template.py", "guia", "tests/.data"]
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]

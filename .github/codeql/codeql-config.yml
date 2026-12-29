@@ -1,0 +1,7 @@
+name: CodeQL de Sequence Hunter
+paths:
+  - sequence_hunter
+  - lab
+paths-ignore:
+  - tests
+  - guia

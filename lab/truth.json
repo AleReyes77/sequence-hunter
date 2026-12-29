@@ -1,0 +1,12 @@
+[
+  { "bug": 1, "rule": "SH-02", "where": "ver-informe", "text": "El informe confía en el rol escrito en el token" },
+  { "bug": 2, "rule": "SH-02", "where": "exportar-informe", "text": "La exportación guarda la primera decisión en caché" },
+  { "bug": 3, "rule": "SH-01", "where": "bajar-acta", "text": "La descarga no mira si la sesión fue revocada" },
+  { "bug": 4, "rule": "SH-03", "where": "cambiar-rol", "text": "Cambiar el rol revive una sesión revocada" },
+  { "bug": 5, "rule": "SH-01", "where": "cambiar-clave", "text": "Cambiar la contraseña no cierra las otras sesiones" },
+  { "bug": 6, "rule": "SH-04", "where": "ver-factura", "text": "La factura se entrega sin pagar" },
+  { "bug": 7, "rule": "SH-05", "where": "enviar", "text": "El envío sale aunque el pago se haya devuelto" },
+  { "bug": 8, "rule": "SH-07", "where": "usar-cupon", "text": "El cupón se canjea varias veces a la vez" },
+  { "bug": 9, "rule": "SH-06", "where": "pedir-premio", "text": "El premio se cobra una y otra vez" },
+  { "bug": 10, "rule": "SH-08", "where": "ver-contrato", "text": "Un documento archivado lo abre cualquiera" }
+]

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.edge/
+data/
+guia/.edge/
+guia/salida/
+guia/run.json
+tests/.data/
+escenario.json
+resultado*
+informe.*
+junit.xml
+*.sarif

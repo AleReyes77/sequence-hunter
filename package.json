@@ -1,0 +1,14 @@
+{
+  "name": "sequence-hunter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Atajos para abrir Sequence Hunter. El programa es Python y no necesita instalar nada.",
+  "license": "AGPL-3.0-or-later",
+  "author": "Alejandro Reyes",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/python.mjs -m sequence_hunter serve",
+    "demo": "node scripts/python.mjs -m sequence_hunter demo",
+    "test": "node scripts/python.mjs -m unittest discover -s tests"
+  }
+}

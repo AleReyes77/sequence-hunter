@@ -1,0 +1,26 @@
+# Ejemplo reutilizable: corre Sequence Hunter contra TU aplicación en CI y sube el informe
+# a la pestaña Security. Cópialo a tu proyecto. Levanta tu app en localhost antes de este paso.
+name: Fallos de secuencia
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  cazar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      security-events: write
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      # Aquí levantarías tu aplicación en http://127.0.0.1:PUERTO y escribirías tu escenario.json.
+      - name: Buscar fallos
+        run: python -m sequence_hunter hunt escenario.json --out salida || true
+      - uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: salida/resultado.sarif

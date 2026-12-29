@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- informe -->
+  <title>Sequence Hunter</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>Sequence Hunter</h1>
+    <nav aria-label="Secciones">
+      <button data-view="findings">Hallazgos</button>
+      <button data-view="people">Personas</button>
+      <button data-view="scenario" class="live">Escenario</button>
+      <button data-view="capture" class="live">Grabar</button>
+    </nav>
+    <form id="hunt" class="live">
+      <label>Escenario <select id="name"></select></label>
+      <label>Eventos seguidos
+        <select id="depth"><option>1</option><option selected>2</option><option>3</option></select>
+      </label>
+      <button class="main">Buscar fallos</button>
+    </form>
+  </header>
+  <p id="notice" role="status" hidden></p>
+  <main id="view" tabindex="-1"></main>
+</body>
+</html>

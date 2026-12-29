@@ -1,0 +1,62 @@
+{
+  "name": "Bóveda, el laboratorio de práctica",
+  "target": "http://127.0.0.1:5621",
+  "vars": {
+    "clave_ana": "ana-practica",
+    "clave_bruno": "bruno-practica",
+    "clave_carla": "carla-practica"
+  },
+  "actors": {
+    "ana": { "role": "analista", "headers": { "Authorization": "Bearer ${token}" } },
+    "bruno": { "role": "lector", "headers": { "Authorization": "Bearer ${token}" } },
+    "carla": { "role": "admin", "headers": { "Authorization": "Bearer ${token}" } }
+  },
+  "reset": [{ "id": "reiniciar", "request": "POST /lab/reset" }],
+  "steps": [
+    { "id": "entra-ana", "actor": "ana", "label": "Ana inicia sesión", "request": "POST /api/login",
+      "body": { "user": "ana", "password": "${clave_ana}" }, "login": true, "capture": { "token": "json:token" } },
+    { "id": "entra-bruno", "actor": "bruno", "label": "Bruno inicia sesión", "request": "POST /api/login",
+      "body": { "user": "bruno", "password": "${clave_bruno}" }, "login": true, "capture": { "token": "json:token" } },
+    { "id": "entra-carla", "actor": "carla", "label": "Carla inicia sesión", "request": "POST /api/login",
+      "body": { "user": "carla", "password": "${clave_carla}" }, "login": true, "capture": { "token": "json:token" } },
+
+    { "id": "ver-perfil", "actor": "ana", "label": "Ver su perfil", "request": "GET /api/me" },
+    { "id": "ver-informe", "actor": "ana", "label": "Leer el informe", "request": "GET /api/reports/7" },
+    { "id": "exportar-informe", "actor": "ana", "label": "Exportar el informe", "request": "GET /api/reports/7/export" },
+    { "id": "bajar-acta", "actor": "ana", "label": "Descargar el acta", "request": "GET /api/files/acta" },
+    { "id": "ver-contrato", "actor": "ana", "label": "Abrir su contrato", "request": "GET /api/docs/3", "only": ["ana"] },
+
+    { "id": "crear-pedido", "actor": "ana", "label": "Crear un pedido", "request": "POST /api/orders",
+      "capture": { "pedido": "json:order" } },
+    { "id": "pagar", "actor": "ana", "label": "Pagar el pedido", "request": "POST /api/orders/${pedido}/pay" },
+    { "id": "ver-factura", "actor": "ana", "label": "Pedir la factura", "request": "GET /api/orders/${pedido}/invoice",
+      "requires": ["pagar"] },
+    { "id": "enviar", "actor": "ana", "label": "Enviar el pedido", "request": "POST /api/orders/${pedido}/ship",
+      "requires": ["pagar"] },
+
+    { "id": "ver-saldo", "actor": "ana", "label": "Ver su saldo", "request": "GET /api/wallet" },
+    { "id": "usar-cupon", "actor": "ana", "label": "Canjear el cupón", "request": "POST /api/coupons/BIENVENIDA/redeem",
+      "once": true, "effect": { "step": "ver-saldo", "read": "json:balance" } },
+    { "id": "pedir-premio", "actor": "ana", "label": "Reclamar el premio", "request": "POST /api/rewards/claim",
+      "once": true, "effect": { "step": "ver-saldo", "read": "json:balance" } },
+
+    { "id": "cambiar-rol", "actor": "carla", "label": "Carla baja a Ana a lectora",
+      "request": "POST /api/admin/users/ana/role", "body": { "role": "lector" },
+      "event": { "type": "role_change", "subject": "ana" } },
+    { "id": "revocar", "actor": "carla", "label": "Carla revoca las sesiones de Ana",
+      "request": "POST /api/admin/users/ana/revoke-sessions",
+      "event": { "type": "session_revoked", "subject": "ana" } },
+    { "id": "salir", "actor": "ana", "label": "Ana cierra sesión", "request": "POST /api/logout",
+      "event": { "type": "logout", "subject": "ana" } },
+    { "id": "cambiar-clave", "actor": "ana", "label": "Ana cambia su contraseña", "request": "POST /api/password",
+      "body": { "new": "ana-nueva" },
+      "event": { "type": "password_change", "subject": "ana", "then": { "clave_ana": "ana-nueva" } } },
+    { "id": "ceder-contrato", "actor": "ana", "label": "Ana cede el contrato a Bruno",
+      "request": "POST /api/docs/3/transfer", "body": { "to": "bruno" },
+      "event": { "type": "ownership_transfer", "subject": "ana", "grants": ["bruno"] } },
+    { "id": "archivar", "actor": "ana", "label": "Ana archiva el contrato", "request": "POST /api/docs/3/archive",
+      "event": { "type": "state_change" } },
+    { "id": "reembolsar", "actor": "ana", "label": "Se devuelve el pago", "request": "POST /api/orders/${pedido}/refund",
+      "event": { "type": "undo", "of": "pagar" } }
+  ]
+}
